@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YaDar | يادار</title>
+  <style>
+    :root{
+      --bg:#f6f0e7;
+      --bg2:#efe6d9;
+      --card:#fffaf3;
+      --text:#4d4336;
+      --muted:#8a7e6f;
+      --olive:#6e7746;
+      --gold:#c8a66a;
+      --line:#e9dccb;
+      --shadow:0 18px 40px rgba(76,58,35,.12);
+      --radius:28px;
+      --max:1240px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Tahoma, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(200,166,106,.18), transparent 28%),
+        radial-gradient(circle at left, rgba(110,119,70,.10), transparent 28%),
+        linear-gradient(180deg,var(--bg),var(--bg2));
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--max);margin:auto;padding:0 24px}
+    .nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:blur(10px);
+      background:rgba(246,240,231,.86);
+      border-bottom:1px solid rgba(233,220,203,.9);
+    }
+    .nav-inner{
+      max-width:var(--max);margin:auto;padding:14px 24px;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;font-weight:800;font-size:28px;
+    }
+    .brand-mark{
+      width:48px;height:48px;border-radius:18px;
+      background:linear-gradient(135deg,var(--olive),#8c9a5c);
+      display:grid;place-items:center;color:#fff;font-size:24px;box-shadow:var(--shadow);
+    }
+    .nav-links{display:flex;gap:18px;flex-wrap:wrap;color:#6d6357;font-weight:700}
+    .lang-switch{
+      display:flex;gap:8px;align-items:center;
+    }
+    .lang-btn{
+      border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--text)
+    }
+    .lang-btn.active{background:var(--olive);color:#fff;border-color:var(--olive)}
+    .hero{
+      padding:34px 0 20px;
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;
+    }
+    .card{
+      background:rgba(255,250,243,.88);
+      border:1px solid rgba(255,255,255,.7);
+      border-radius:30px;
+      box-shadow:var(--shadow);
+    }
+    .hero-copy{padding:42px}
+    .eyebrow{
+      display:inline-block;padding:10px 14px;border-radius:999px;
+      background:#eef0e4;color:var(--olive);font-size:14px;font-weight:800;
+    }
+    h1{margin:16px 0 10px;font-size:58px;line-height:1.05}
+    .tagline{font-size:24px;font-weight:800;color:var(--olive);margin-bottom:12px}
+    .lead{margin:0 0 24px;color:var(--muted);font-size:19px;line-height:1.9}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      border:none;border-radius:18px;padding:15px 22px;font-size:16px;font-weight:800;cursor:pointer;
+      display:inline-block
+    }
+    .btn-primary{background:linear-gradient(135deg,var(--olive),#8c9a5c);color:#fff}
+    .btn-secondary{background:#fff;border:1px solid var(--line);color:var(--text)}
+    .benefits{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px
+    }
+    .benefit{
+      background:#fff;border:1px solid var(--line);padding:14px 16px;border-radius:18px;font-weight:700;color:#695f53
+    }
+
+    .phones{
+      padding:10px;
+      display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+      align-items:end;
+    }
+    .phone{
+      background:#111;border-radius:40px;padding:8px;box-shadow:0 25px 60px rgba(0,0,0,.15);
+    }
+    .screen{
+      min-height:640px;border-radius:32px;overflow:hidden;
+      background:linear-gradient(180deg,#f9f4ec,#f3eadc);
+      position:relative;
+    }
+    .screen-top{padding:12px 18px;color:#5f564b;font-size:13px;display:flex;justify-content:space-between}
+    .screen-content{padding:16px}
+    .splash-logo{
+      text-align:center;padding-top:22px
+    }
+    .splash-logo .logo{
+      font-size:54px;font-weight:800;color:var(--olive);margin:8px 0
+    }
+    .hero-bg{
+      margin-top:18px;height:210px;border-radius:24px;
+      background:linear-gradient(rgba(255,250,243,.3),rgba(255,250,243,.3)), url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop') center/cover;
+      filter:saturate(.8);
+    }
+    .pill-cta{
+      margin:18px auto 0;width:80%;text-align:center;padding:16px;border-radius:999px;background:#f8f1e7;border:1px solid var(--line);font-weight:800;font-size:20px;color:var(--olive);box-shadow:var(--shadow)
+    }
+    .search-card,.property-card,.feature-chip{
+      background:#fffdf9;border:1px solid var(--line);
+    }
+    .search-card{padding:14px;border-radius:24px}
+    .search-title{font-size:20px;font-weight:800;margin-bottom:12px}
+    .search-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+    .field-mini{
+      padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:#675d52;font-weight:700
+    }
+    .search-btn{
+      width:100%;padding:14px;border-radius:999px;background:linear-gradient(135deg,var(--olive),#78844d);
+      color:#fff;text-align:center;font-weight:800;border:none;font-size:18px
+    }
+    .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 16px}
+    .feature-chip{padding:10px;border-radius:20px;text-align:center;color:#6a6155;font-weight:700;min-height:84px;display:grid;place-items:center}
+    .feature-chip span{display:block;font-size:13px}
+    .mini-heading{font-size:18px;font-weight:800;margin:8px 0 12px}
+    .property-card{padding:12px;border-radius:22px}
+    .property-img{
+      height:180px;border-radius:18px;
+      background:linear-gradient(rgba(255,250,243,.1),rgba(255,250,243,.1)), url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1200&auto=format&fit=crop') center/cover;
+      margin-bottom:10px;
+    }
+    .property-title{font-size:18px;font-weight:800}
+    .property-meta{color:#7b7166;margin-top:6px}
+    .property-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:800}
+    .map-box{
+      margin-top:14px;height:140px;border-radius:18px;background:
+      linear-gradient(180deg,rgba(255,250,243,.65),rgba(255,250,243,.65)),
+      url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1200&auto=format&fit=crop') center/cover;
+      border:1px solid var(--line);display:grid;place-items:center;color:var(--olive);font-weight:800
+    }
+
+    section{padding:30px 0}
+    .section-head{margin-bottom:18px}
+    .section-head h2{margin:0 0 8px;font-size:34px}
+    .section-head p{margin:0;color:var(--muted);line-height:1.9}
+    .grid-3,.faq,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .box,.faq-item,.step,.story-card,.wait-card{
+      background:#fffdf9;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)
+    }
+    .box{padding:22px}
+    .icon{
+      width:56px;height:56px;border-radius:18px;background:#eef0e4;color:var(--olive);display:grid;place-items:center;font-size:28px;margin-bottom:12px
+    }
+    .box h3,.step h4{margin:0 0 8px;font-size:20px}
+    .box p,.step p,.faq-item div,.story-card p{margin:0;color:var(--muted);line-height:1.9}
+    .story-card{padding:28px}
+    .story-card p{margin-bottom:12px}
+    .story-card strong{color:var(--text)}
+    .step{padding:22px}
+    .step-num{
+      width:42px;height:42px;border-radius:14px;background:var(--olive);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px
+    }
+    .audiences{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+    .audience{
+      background:#fffdf9;border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center;box-shadow:var(--shadow)
+    }
+    .audience strong{display:block;margin-bottom:6px;font-size:18px}
+    .audience span{color:var(--muted);line-height:1.7;font-size:14px}
+    .host-banner{
+      background:linear-gradient(135deg,#fffdf9,#f6eee2);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow);
+      display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center
+    }
+    .host-banner h3{margin:0 0 10px;font-size:30px}
+    .host-banner p{margin:0;color:var(--muted);line-height:1.9}
+    .host-points{display:grid;gap:10px}
+    .host-point{background:#fff;border:1px solid var(--line);padding:14px 16px;border-radius:18px;font-weight:700;color:#695f53}
+    .forms{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .wait-card{padding:28px}
+    .wait-card h3{margin:0 0 10px;font-size:28px}
+    .wait-card p{margin:0 0 18px;color:var(--muted);line-height:1.9}
+    label{display:block;margin-bottom:7px;font-weight:800}
+    .field{margin-bottom:12px}
+    input,select,textarea{
+      width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:15px;outline:none;font-family:inherit
+    }
+    textarea{min-height:110px;resize:vertical}
+    input:focus,select:focus,textarea:focus{border-color:var(--olive)}
+    .submit{width:100%;margin-top:6px}
+    .note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.7}
+    .faq-item{padding:18px 20px}
+    .faq-item strong{display:block;margin-bottom:8px;font-size:18px}
+    .footer{padding:32px 0 50px;color:var(--muted);text-align:center}
+    .whatsapp{
+      position:fixed;bottom:20px;left:20px;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;
+      display:grid;place-items:center;font-size:28px;box-shadow:0 12px 24px rgba(0,0,0,.18);z-index:999
+    }
+
+    .en{display:none}
+    body.lang-en{direction:ltr}
+    body.lang-en .ar{display:none}
+    body.lang-en .en{display:block}
+    body.lang-en .nav-links,.lang-switch,.hero-actions{direction:ltr}
+    body.lang-en .phones .screen{direction:ltr}
+    body.lang-en .field-mini,.property-bottom{direction:ltr}
+    body.lang-en .container{text-align:left}
+    body.lang-en .nav .container, body.lang-en .nav-inner{text-align:left}
+    body.lang-en .wait-card, body.lang-en .story-card, body.lang-en .box, body.lang-en .faq-item, body.lang-en .audience{text-align:left}
+
+    @media (max-width: 1100px){
+      .hero-grid,.grid-3,.steps,.audiences,.forms,.host-banner{grid-template-columns:1fr}
+      .phones{grid-template-columns:1fr}
+      h1{font-size:42px}
+    }
+    @media (max-width:700px){
+      .chips{grid-template-columns:repeat(2,1fr)}
+      .search-row{grid-template-columns:1fr}
+      .nav-inner{justify-content:center}
+      .nav-links{justify-content:center}
+      .benefits{grid-template-columns:1fr}
+      .container,.nav-inner{padding-left:16px;padding-right:16px}
+    }
+  </style>
+</head>
+<body class="lang-ar">
+  <nav class="nav">
+    <div class="nav-inner">
+     <div class="brand" style="display:flex; align-items:center; gap:10px;">
+  <img src="logo.png?v=2" alt="" style="height:65px;">
+  <span style="font-weight:bold; font-size:20px;">يادار</span>
+</div>
+
+      <div class="nav-links">
+        <a href="#why"><span class="ar">لماذا يادار</span><span class="en">Why YaDar</span></a>
+        <a href="#story"><span class="ar">قصة يادار</span><span class="en">Our Story</span></a>
+        <a href="#audiences"><span class="ar">لمن</span><span class="en">For Who</span></a>
+        <a href="#hosts"><span class="ar">لأصحاب العقارات</span><span class="en">For Hosts</span></a>
+        <a href="#waitlist"><span class="ar">سجل اهتمامك</span><span class="en">Register Interest</span></a>
+      </div>
+
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-ar">AR</button>
+        <button class="lang-btn" id="btn-en">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="card hero-copy">
+          <span class="eyebrow ar">براند سعودي للسكن المرن</span>
+          <span class="eyebrow en">A Saudi flexible-stay brand</span>
+
+          <h1 class="ar">يادار</h1>
+          <h1 class="en">YaDar</h1>
+
+          <div class="tagline ar">وين ما تروح... لك دار</div>
+          <div class="tagline en">Wherever you go... you have a home</div>
+
+          <p class="lead ar">منصة سعودية تساعدك تلقى سكن مريح ومرن داخل المملكة، سواء كان لعمل، دراسة، زيارة، أو تغيير جو. الفكرة مو مجرد حجز، بل إقامة تحسها قريبة من بيتك وبسعر منطقي.</p>
+          <p class="lead en">A Saudi platform for comfortable and flexible stays across the Kingdom, whether for work, study, visits, or a short escape. It is not just a booking experience, but a stay that feels closer to home at a more reasonable price.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#waitlist"><span class="ar">سجل اهتمامك</span><span class="en">Register Interest</span></a>
+            <a class="btn btn-secondary" href="#hosts"><span class="ar">أضف عقارك</span><span class="en">List Your Property</span></a>
+          </div>
+
+          <div class="benefits">
+            <div class="benefit ar">🏠 شقق، شاليهات، وسكن مرن</div>
+            <div class="benefit en">🏠 Apartments, chalets, and flexible stays</div>
+            <div class="benefit ar">💼 مناسب للعمل والانتداب</div>
+            <div class="benefit en">💼 Ideal for work and business trips</div>
+            <div class="benefit ar">🎓 مناسب للطلاب والدورات</div>
+            <div class="benefit en">🎓 Great for students and courses</div>
+            <div class="benefit ar">💰 بديل منطقي عن غلاء الفنادق</div>
+            <div class="benefit en">💰 A smarter alternative to expensive hotels</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="phones">
+            <div class="phone">
+              <div class="screen">
+                <div class="screen-top"><span>9:41</span><span>◉◉◉</span></div>
+                <div class="screen-content">
+                  <div class="splash-logo">
+                    <div class="logo ar">يادار</div>
+                    <div class="logo en">YaDar</div>
+                    <div class="tagline ar">وين ما تروح... لك دار</div>
+                    <div class="tagline en" style="font-size:18px">Wherever you go... you have a home</div>
+                  </div>
+                  <div class="hero-bg"></div>
+                  <div class="pill-cta ar">ابدأ رحلتك</div>
+                  <div class="pill-cta en">Start your journey</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone">
+              <div class="screen">
+                <div class="screen-top"><span>9:41</span><span>◉◉◉</span></div>
+                <div class="screen-content">
+                  <div class="search-card">
+                    <div class="search-title ar">وين ناوي تروح؟</div>
+                    <div class="search-title en">Where are you going?</div>
+                    <div class="search-row">
+                      <div class="field-mini"><span class="ar">الرياض</span><span class="en">Riyadh</span><span>📍</span></div>
+                      <div class="field-mini"><span class="ar">شخصين</span><span class="en">2 guests</span><span>⌄</span></div>
+                    </div>
+                    <div class="search-row">
+                      <div class="field-mini"><span class="ar">27 - 30 أبريل</span><span class="en">Apr 27 - 30</span><span>🗓</span></div>
+                      <div class="field-mini"><span class="ar">مرن</span><span class="en">Flexible</span><span>⌄</span></div>
+                    </div>
+                    <button class="search-btn ar">بحث</button>
+                    <button class="search-btn en">Search</button>
+                  </div>
+
+                  <div class="chips">
+                    <div class="feature-chip"><div><div>💼</div><span class="ar">عمل</span><span class="en">Work</span></div></div>
+                    <div class="feature-chip"><div><div>🎓</div><span class="ar">طلاب</span><span class="en">Students</span></div></div>
+                    <div class="feature-chip"><div><div>👩</div><span class="ar">نساء</span><span class="en">Women</span></div></div>
+                    <div class="feature-chip"><div><div>👨‍💼</div><span class="ar">عزاب</span><span class="en">Singles</span></div></div>
+                  </div>
+
+                  <div class="mini-heading ar">أماكن مقترحة لك</div>
+                  <div class="mini-heading en">Suggested stays</div>
+
+                  <div class="property-card">
+                    <div class="property-img"></div>
+                    <div class="property-title ar">شقة أنيقة مع إطلالة خلابة</div>
+                    <div class="property-title en">Elegant apartment with a great view</div>
+                    <div class="property-meta ar">الرياض · 4.8 ★★★★★</div>
+                    <div class="property-meta en">Riyadh · 4.8 ★★★★★</div>
+                    <div class="property-bottom">
+                      <span class="ar">450 SAR / الليلة</span>
+                      <span class="en">450 SAR / night</span>
+                      <span>♡</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone">
+              <div class="screen">
+                <div class="screen-top"><span>9:41</span><span>◉◉◉</span></div>
+                <div class="screen-content">
+                  <div class="property-card" style="padding:0;overflow:hidden">
+                    <div class="property-img" style="height:220px;border-radius:0;margin:0"></div>
+                    <div style="padding:14px">
+                      <div class="property-title ar">شقة أنيقة مع إطلالة خلابة</div>
+                      <div class="property-title en">Elegant apartment with a great view</div>
+                      <div class="property-meta ar">الرياض · 4.8 ★★★★★</div>
+                      <div class="property-meta en">Riyadh · 4.8 ★★★★★</div>
+                    </div>
+                  </div>
+
+                  <div class="chips" style="grid-template-columns:repeat(3,1fr);margin-top:14px">
+                    <div class="feature-chip"><div><div>📶</div><span>Wi‑Fi</span></div></div>
+                    <div class="feature-chip"><div><div>🛏</div><span class="ar">حمّامة</span><span class="en">Bedroom</span></div></div>
+                    <div class="feature-chip"><div><div>🔐</div><span class="ar">كنزرجية</span><span class="en">Private</span></div></div>
+                  </div>
+
+                  <div class="property-card" style="margin-top:14px">
+                    <div class="property-bottom">
+                      <span class="ar">450 SAR / الليلة</span>
+                      <span class="en">450 SAR / night</span>
+                      <span class="ar">احجز الآن</span>
+                      <span class="en">Book now</span>
+                    </div>
+                    <div style="margin-top:12px">
+                      <button class="search-btn ar" style="background:linear-gradient(135deg,var(--gold),#d2b57e)">احجز الآن</button>
+                      <button class="search-btn en" style="background:linear-gradient(135deg,var(--gold),#d2b57e)">Book now</button>
+                    </div>
+                  </div>
+
+                  <div class="map-box">
+                    <span class="ar">الرياض</span>
+                    <span class="en">Riyadh</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="section-head">
+        <h2 class="ar">ليش يادار مختلفة؟</h2>
+        <h2 class="en">Why is YaDar different?</h2>
+        <p class="ar">لأنها تركز على معنى الإقامة، مو مجرد الحجز. هوية سعودية، تجربة مريحة، وتمركز واضح يناسب الحياة داخل المملكة.</p>
+        <p class="en">Because it focuses on the meaning of staying, not just booking. It has a Saudi identity, a comfortable feel, and a clear positioning built for life in the Kingdom.</p>
+      </div>
+      <div class="grid-3">
+        <div class="box">
+          <div class="icon">🏠</div>
+          <h3 class="ar">إقامة تحسها بيتك</h3>
+          <h3 class="en">A stay that feels like home</h3>
+          <p class="ar">راحة، خصوصية، ومرونة بدل الإقامة الجامدة التقليدية.</p>
+          <p class="en">Comfort, privacy, and flexibility instead of rigid traditional accommodation.</p>
+        </div>
+        <div class="box">
+          <div class="icon">🎯</div>
+          <h3 class="ar">حسب سبب الإقامة</h3>
+          <h3 class="en">Built around your purpose</h3>
+          <p class="ar">للعمل، الدراسة، الزيارة، أو تغيير الجو. التجربة تتشكل حسب احتياج المستخدم.</p>
+          <p class="en">For work, study, family visits, or a short escape. The experience is shaped around real needs.</p>
+        </div>
+        <div class="box">
+          <div class="icon">🇸🇦</div>
+          <h3 class="ar">بطابع سعودي</h3>
+          <h3 class="en">With a Saudi spirit</h3>
+          <p class="ar">لغة وذوق محلي، مع براند بسيط ومفهوم وقريب من الناس.</p>
+          <p class="en">Local language and taste, with a simple brand that feels close and familiar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="section-head">
+        <h2 class="ar">قصة يادار</h2>
+        <h2 class="en">YaDar story</h2>
+      </div>
+      <div class="story-card">
+        <p class="ar"><strong>مو كل إقامة… تعني راحة.</strong></p>
+        <p class="en"><strong>Not every stay feels comfortable.</strong></p>
+
+        <p class="ar">كثير ناس يسافرون داخل المملكة لأسباب مختلفة: عمل، دراسة، دورة، زيارة، أو حتى تغيير جو… لكن التحدي ما كان بس في المكان، بل في التكلفة.</p>
+        <p class="en">Many people travel across Saudi Arabia for different reasons: work, study, a course, a visit, or simply a change of atmosphere. But the challenge is not only the place. It is also the cost.</p>
+
+        <p class="ar">في كثير من الأحيان، أسعار الفنادق تكون مرتفعة بشكل ما يناسب الجميع، خصوصًا الطلاب والموظفين الجدد والأشخاص في بداية حياتهم المهنية.</p>
+        <p class="en">Very often, hotel prices are too high for everyone, especially students, new employees, and people at the beginning of their careers.</p>
+
+        <p class="ar">من هنا بدأت فكرة يادار: سكن مريح، أقرب للبيت، وبسعر منطقي.</p>
+        <p class="en">That is where YaDar began: a stay that feels closer to home, more comfortable, and more reasonably priced.</p>
+
+        <p class="ar"><strong>وين ما تروح… لك دار.</strong></p>
+        <p class="en"><strong>Wherever you go... you have a home.</strong></p>
+      </div>
+    </section>
+
+    <section id="audiences">
+      <div class="section-head">
+        <h2 class="ar">يادار مناسبة لمن؟</h2>
+        <h2 class="en">Who is YaDar for?</h2>
+        <p class="ar">المشروع من البداية مصمم لفئات واضحة وحقيقية داخل السوق السعودي.</p>
+        <p class="en">From day one, the project is designed for clear and real audience segments in the Saudi market.</p>
+      </div>
+      <div class="audiences">
+        <div class="audience"><strong class="ar">للعمل</strong><strong class="en">For work</strong><span class="ar">انتداب، اجتماعات، ورش، ودورات قصيرة.</span><span class="en">Business trips, meetings, workshops, and short courses.</span></div>
+        <div class="audience"><strong class="ar">للدراسة</strong><strong class="en">For study</strong><span class="ar">طلاب وطالبات، دورات، واختبارات.</span><span class="en">Students, training courses, and exams.</span></div>
+        <div class="audience"><strong class="ar">للزيارة</strong><strong class="en">For visits</strong><span class="ar">زيارة أهل، مناسبات، أو إقامة مرنة داخل المدينة.</span><span class="en">Family visits, events, or flexible city stays.</span></div>
+        <div class="audience"><strong class="ar">لتغيير الجو</strong><strong class="en">For a getaway</strong><span class="ar">إقامة مريحة بدل الفنادق التقليدية.</span><span class="en">A comfortable stay instead of a typical hotel.</span></div>
+        <div class="audience"><strong class="ar">رجال عزابية</strong><strong class="en">For singles</strong><span class="ar">سكن عملي ومريح للموظفين والمغتربين.</span><span class="en">Practical and comfortable stays for employees and expats.</span></div>
+      </div>
+    </section>
+
+    <section id="hosts">
+      <div class="section-head">
+        <h2 class="ar">لأصحاب العقارات</h2>
+        <h2 class="en">For property owners</h2>
+        <p class="ar">إذا عندك شقة، غرفة، شاليه، أو سكن مرن، يمديك تسجل اهتمامك من الآن وتكون من أوائل الشركاء في يادار.</p>
+        <p class="en">If you have an apartment, room, chalet, or flexible stay unit, you can register interest now and become one of YaDar’s first partners.</p>
+      </div>
+      <div class="host-banner">
+        <div>
+          <h3 class="ar">خلّ سكنك يشتغل لك مع يادار</h3>
+          <h3 class="en">Let your property work for you with YaDar</h3>
+          <p class="ar">هدفنا نجمع من البداية أصحاب العقارات المهتمين، عشان نفهم نوع الوحدات المتاحة والمدن الأكثر جاهزية. بهذه الطريقة نبني العرض قبل الإطلاق الكامل.</p>
+          <p class="en">Our goal is to attract interested property owners early, understand available unit types, and identify the cities with the strongest readiness. That way, we build supply before the full launch.</p>
+        </div>
+        <div class="host-points">
+          <div class="host-point ar">✅ سجل وحدتك من البداية</div>
+          <div class="host-point en">✅ List your unit from the beginning</div>
+          <div class="host-point ar">✅ كن من أوائل الشركاء عند الإطلاق</div>
+          <div class="host-point en">✅ Be among the first launch partners</div>
+          <div class="host-point ar">✅ ساعدنا نبني سوق حقيقي من اليوم الأول</div>
+          <div class="host-point en">✅ Help us build a real marketplace from day one</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="waitlist">
+      <div class="section-head">
+        <h2 class="ar">سجل اهتمامك</h2>
+        <h2 class="en">Register your interest</h2>
+        <p class="ar">اختر النموذج المناسب لك، سواء كنت تبحث عن سكن أو عندك عقار وتبغى تضيفه في يادار.</p>
+        <p class="en">Choose the form that fits you, whether you are looking for a stay or want to list a property on YaDar.</p>
+      </div>
+
+      <div class="forms">
+        <div class="wait-card">
+          <h3 class="ar">للباحثين عن سكن</h3>
+          <h3 class="en">For people looking for a stay</h3>
+          <p class="ar">إذا حاب تكون من أول المستخدمين أو تبغى نبلغك عند الإطلاق، اترك بياناتك هنا.</p>
+          <p class="en">If you want to be among the first users or want to be notified at launch, leave your details here.</p>
+
+          <form action="https://formspree.io/f/mqewarpq" method="POST">
+            <input type="hidden" name="form_type" value="user_interest">
+            <div class="field">
+              <label class="ar">الاسم</label><label class="en">Name</label>
+              <input name="name" type="text" placeholder="Name / الاسم" required>
+            </div>
+            <div class="field">
+              <label class="ar">رقم الجوال</label><label class="en">Phone</label>
+              <input name="phone" type="tel" placeholder="05xxxxxxxx" required>
+            </div>
+            <div class="field">
+              <label class="ar">المدينة</label><label class="en">City</label>
+              <select name="city" required>
+                <option value="">City / المدينة</option>
+                <option>Riyadh / الرياض</option>
+                <option>Jeddah / جدة</option>
+                <option>Makkah / مكة</option>
+                <option>Madinah / المدينة المنورة</option>
+                <option>Dammam / الدمام</option>
+                <option>Khobar / الخبر</option>
+                <option>Abha / أبها</option>
+                <option>Taif / الطائف</option>
+                <option>Other / أخرى</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="ar">سبب الإقامة</label><label class="en">Purpose of stay</label>
+              <select name="purpose" required>
+                <option value="">Select / اختر</option>
+                <option>Work / عمل</option>
+                <option>Study / دراسة</option>
+                <option>Family visit / زيارة أهل</option>
+                <option>Occasion / مناسبة</option>
+                <option>Getaway / تغيير جو</option>
+                <option>Single stay / سكن عزاب</option>
+                <option>Tourism / سياحة</option>
+              </select>
+            </div>
+            <button class="btn btn-primary submit" type="submit"><span class="ar">إرسال الاهتمام</span><span class="en">Submit interest</span></button>
+            <div class="note ar">سيتم التواصل معك خلال وقت قصير بإذن الله.</div>
+            <div class="note en">We will get in touch with you soon, God willing.</div>
+          </form>
+        </div>
+
+        <div class="wait-card">
+          <h3 class="ar">لأصحاب العقارات</h3>
+          <h3 class="en">For property owners</h3>
+          <p class="ar">إذا عندك وحدة وتبغى تكون ضمن العرض الأول في يادار، اترك بياناتك هنا.</p>
+          <p class="en">If you have a unit and want to be part of YaDar’s first supply, leave your details here.</p>
+
+          <form action="https://formspree.io/f/mkokgddq" method="POST">
+            <input type="hidden" name="form_type" value="host_interest">
+            <div class="field">
+              <label class="ar">الاسم</label><label class="en">Name</label>
+              <input name="hostName" type="text" placeholder="Name / الاسم" required>
+            </div>
+            <div class="field">
+              <label class="ar">رقم الجوال</label><label class="en">Phone</label>
+              <input name="hostPhone" type="tel" placeholder="05xxxxxxxx" required>
+            </div>
+            <div class="field">
+              <label class="ar">المدينة</label><label class="en">City</label>
+              <select name="hostCity" required>
+                <option value="">City / المدينة</option>
+                <option>Riyadh / الرياض</option>
+                <option>Jeddah / جدة</option>
+                <option>Makkah / مكة</option>
+                <option>Madinah / المدينة المنورة</option>
+                <option>Dammam / الدمام</option>
+                <option>Khobar / الخبر</option>
+                <option>Abha / أبها</option>
+                <option>Taif / الطائف</option>
+                <option>Other / أخرى</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="ar">نوع السكن</label><label class="en">Property type</label>
+              <select name="propertyType" required>
+                <option value="">Select / اختر</option>
+                <option>Apartment / شقة</option>
+                <option>Room / غرفة</option>
+                <option>Serviced apartment / شقة فندقية</option>
+                <option>Chalet / شاليه</option>
+                <option>Farm / مزرعة</option>
+                <option>Rest house / استراحة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="ar">وصف بسيط</label><label class="en">Short description</label>
+              <textarea name="hostNotes" placeholder="Write a short description / اكتب وصفًا مختصرًا"></textarea>
+            </div>
+            <button class="btn btn-secondary submit" type="submit"><span class="ar">إرسال العقار</span><span class="en">Submit property</span></button>
+            <div class="note ar">يمكنك أيضًا التواصل معنا مباشرة عبر واتساب.</div>
+            <div class="note en">You can also contact us directly on WhatsApp.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="ar">عن يادار</h2>
+        <h2 class="en">About YaDar</h2>
+      </div>
+      <div class="grid-3">
+        <div class="box">
+          <div class="icon">👁️</div>
+          <h3 class="ar">الرؤية</h3><h3 class="en">Vision</h3>
+          <p class="ar">أن تصبح يادار المنصة الأولى للسكن المرن في السعودية، ثم براند سعودي عالمي.</p>
+          <p class="en">To become the leading flexible-stay platform in Saudi Arabia, then a global Saudi brand.</p>
+        </div>
+        <div class="box">
+          <div class="icon">🎯</div>
+          <h3 class="ar">الرسالة</h3><h3 class="en">Mission</h3>
+          <p class="ar">تقديم تجربة سكن مريحة، مرنة، وبأسعار مناسبة لفئات تحتاج حلًا عمليًا داخل المدن.</p>
+          <p class="en">To deliver a comfortable, flexible, and more affordable stay experience for people who need practical city-based accommodation.</p>
+        </div>
+        <div class="box">
+          <div class="icon">🤍</div>
+          <h3 class="ar">القيم</h3><h3 class="en">Values</h3>
+          <p class="ar">الراحة، البساطة، الثقة، القرب من الناس، وفهم الاحتياج الحقيقي للمستخدم.</p>
+          <p class="en">Comfort, simplicity, trust, closeness to people, and understanding real user needs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="ar">كيف تبدأين فعليًا؟</h2>
+        <h2 class="en">How do you start for real?</h2>
+        <p class="ar">هذه الصفحة تعطيك أول خطوة عملية: تجمعين المهتمين من الطرفين، المستخدمين وأصحاب العقارات، قبل أي تكلفة كبيرة.</p>
+        <p class="en">This page gives you the first practical step: gather interest from both sides, guests and property owners, before spending heavily.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h4 class="ar">انشري الصفحة</h4><h4 class="en">Share the page</h4><p class="ar">على الواتساب، X، والانستقرام. ابدئي بقياس الاهتمام الحقيقي.</p><p class="en">On WhatsApp, X, and Instagram. Start measuring real interest.</p></div>
+        <div class="step"><div class="step-num">2</div><h4 class="ar">اجمعي البيانات</h4><h4 class="en">Collect data</h4><p class="ar">اعرفي أي المدن أكثر طلبًا، وأي نوع سكن عليه اهتمام أكبر.</p><p class="en">Learn which cities show the highest demand and which property types get the most attention.</p></div>
+        <div class="step"><div class="step-num">3</div><h4 class="ar">حددي أول سوق</h4><h4 class="en">Choose your first market</h4><p class="ar">بعدها اختاري مدينة واحدة أو فئة واحدة للتركيز في البداية، مثل الرياض.</p><p class="en">Then choose one city or one audience segment to focus on first, such as Riyadh.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 class="ar">أسئلة متوقعة</h2>
+        <h2 class="en">Common questions</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item"><strong class="ar">هل يادار تطبيق أو موقع؟</strong><strong class="en">Is YaDar an app or a website?</strong><div class="ar">المرحلة الحالية صفحة تعريفية لجمع الاهتمام. بعدها تتوسع إلى تجربة ويب أو تطبيق كامل.</div><div class="en">At this stage, it is a landing page to collect interest. Later, it can grow into a full web platform or app.</div></div>
+        <div class="faq-item"><strong class="ar">ما الفرق عن المنصات الأخرى؟</strong><strong class="en">What makes it different?</strong><div class="ar">يادار تركز على معنى الإقامة المريحة داخل السعودية، حسب سبب الإقامة، وبهوية أقرب للناس.</div><div class="en">YaDar focuses on the meaning of comfortable stays in Saudi Arabia, based on the reason for the stay, with a brand identity that feels closer to people.</div></div>
+        <div class="faq-item"><strong class="ar">هل الفكرة مناسبة للعمل والدراسة والزيارة؟</strong><strong class="en">Is it suitable for work, study, and visits?</strong><div class="ar">نعم، وهذه من أهم نقاط التمركز في البراند من البداية.</div><div class="en">Yes, and that is one of the strongest positioning points of the brand from the beginning.</div></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="brand" style="justify-content:center">
+        <div class="brand-mark">⌂</div><div>يادار | YaDar</div>
+      </div>
+      <div style="margin-top:10px" class="ar">وين ما تروح... لك دار</div>
+      <div style="margin-top:10px" class="en">Wherever you go... you have a home</div>
+    </footer>
+  </main>
+
+  <a class="whatsapp" href="https://wa.me/966549964684?text=السلام عليكم، أبغى استفسر عن السكن في يادار" aria-label="واتساب">💬</a>
+
+  <script>
+    const body = document.body;
+    const btnAr = document.getElementById('btn-ar');
+    const btnEn = document.getElementById('btn-en');
+
+    btnAr.addEventListener('click', () => {
+      body.classList.remove('lang-en');
+      body.classList.add('lang-ar');
+      btnAr.classList.add('active');
+      btnEn.classList.remove('active');
+      document.documentElement.lang = 'ar';
+      document.documentElement.dir = 'rtl';
+    });
+
+    btnEn.addEventListener('click', () => {
+      body.classList.remove('lang-ar');
+      body.classList.add('lang-en');
+      btnEn.classList.add('active');
+      btnAr.classList.remove('active');
+      document.documentElement.lang = 'en';
+      document.documentElement.dir = 'ltr';
+    });
+  </script>
+</body>
+</html>
